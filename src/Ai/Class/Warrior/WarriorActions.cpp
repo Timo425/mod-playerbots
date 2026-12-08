@@ -250,7 +250,7 @@ bool CastChargeAction::isPossible()
     if (!warbringer && !botAI->HasAura("battle stance", bot))
     {
         uint32 const spellId = context->GetValue<uint32>("spell id", "charge")->Get();
-        return spellId && bot->HasSpell(spellId) && !bot->HasSpellCooldown(spellId);
+        return spellId && bot->HasSpell(spellId) && !bot->GetSpellHistory()->HasCooldown(spellId);
     }
 
     return CastReachTargetSpellAction::isPossible();
