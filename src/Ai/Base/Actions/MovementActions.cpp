@@ -1948,6 +1948,7 @@ bool AvoidAoeAction::AvoidAuraWithDynamicObj()
             out << "I'm avoiding " << name.str() << " (" << spellInfo->Id << ")" << " Radius " << radius << " - [Aura]";
             bot->Say(out.str(), LANG_UNIVERSAL);
         }
+        StopChannelBlockingMove();
         return true;
     }
     return false;
@@ -2017,6 +2018,7 @@ bool AvoidAoeAction::AvoidGameObjectWithDamage()
                     << " - [Trap]";
                 bot->Say(out.str(), LANG_UNIVERSAL);
             }
+            StopChannelBlockingMove();
             return true;
         }
     }
@@ -2084,6 +2086,8 @@ bool AvoidAoeAction::AvoidUnitWithDamageAura()
                                     << " Radius " << radius << " - [Unit Trigger]";
                                 bot->Say(out.str(), LANG_UNIVERSAL);
                             }
+                            StopChannelBlockingMove();
+                            return true;
                         }
                     }
                 }
@@ -2091,6 +2095,14 @@ bool AvoidAoeAction::AvoidUnitWithDamageAura()
         }
     }
     return false;
+}
+
+// The core holds a point move until a channel ends. Called once the move is made, so no channel is
+// stopped for a move that didn't happen.
+void AvoidAoeAction::StopChannelBlockingMove()
+{
+    if (bot->IsMovementPreventedByCasting())
+        bot->InterruptSpell(CURRENT_CHANNELED_SPELL);
 }
 
 Position MovementAction::BestPositionForMeleeToFlee(Position pos, float radius)

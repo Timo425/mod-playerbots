@@ -120,6 +120,7 @@ protected:
     bool AvoidAuraWithDynamicObj();
     bool AvoidGameObjectWithDamage();
     bool AvoidUnitWithDamageAura();
+    void StopChannelBlockingMove();
     time_t lastTellTimer = 0;
     int lastMoveTimer = 0;
     int moveInterval;
