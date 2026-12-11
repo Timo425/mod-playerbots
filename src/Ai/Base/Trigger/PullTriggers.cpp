@@ -64,7 +64,25 @@ bool PullEndTrigger::IsActive()
     if (!pullPosition.isSet() || pullPosition.mapId != bot->GetMapId())
         return true;
 
-    return bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z) <= botAI->GetRange("follow");
+    if (bot->GetDistance(pullPosition.x, pullPosition.y, pullPosition.z) > botAI->GetRange("follow"))
+        return false;
+
+    // Local: back at the pull position (around a corner) with a caster that stopped to cast: it can't
+    // hit the bot from where it stands, so it walks around the corner. Wait for it instead of ending
+    // the pull, which sent the tank back out to it. Something hitting the bot in melee ends the wait
+    // (the pull multiplier would otherwise keep the bot from fighting back); the pull timeout still holds.
+    if (distanceToPullTarget > ATTACK_DISTANCE && !bot->IsWithinLOSInMap(target))
+    {
+        for (Unit* attacker : bot->getAttackers())
+        {
+            if (attacker && attacker->IsAlive() && bot->IsWithinMeleeRange(attacker))
+                return true;
+        }
+
+        return false;
+    }
+
+    return true;
 }
 
 bool ReturnToPullPositionTrigger::IsActive()
