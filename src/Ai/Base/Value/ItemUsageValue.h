@@ -69,7 +69,6 @@ private:
     bool IsStartQuestItemUsefulFor(Player* player, ItemTemplate const* proto);
     bool IsItemNeededForSkill(ItemTemplate const* proto);
     bool IsItemUsefulForSkill(ItemTemplate const* proto);
-    bool IsItemNeededForClassSpell(ItemTemplate const* proto);
     /** True for temporary weapon enhancements (stones, oils, poisons). */
     bool IsTemporaryWeaponEnchantment(ItemTemplate const* proto);
     bool HasItemsNeededForSpell(uint32 spellId, ItemTemplate const* proto);
@@ -78,6 +77,7 @@ private:
     float BetterStacks(ItemTemplate const* proto, std::string const usageType = "");
 
 public:
+    bool IsItemNeededForClassSpell(ItemTemplate const* proto);
     bool IsItemNeededForUsefullSpell(ItemTemplate const* proto, bool checkAllReagents = false);
     /** True if this poison is the highest item level of its family (use-spell SpellFamilyFlags). */
     bool IsBestPoison(ItemTemplate const* proto);
