@@ -82,6 +82,7 @@ float WaitForAttackMultiplier::GetValue(Action* action)
         return 1.0f;
 
     if (actionName != "wait for attack keep safe distance" &&
+        actionName != "avoid aoe" &&
         actionName != "dps assist" &&
         actionName != "set facing" &&
         actionName != "pull my target" &&

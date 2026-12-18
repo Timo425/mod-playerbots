@@ -23,9 +23,6 @@
 
 namespace
 {
-// Walk this far inside the pull range. Aiming at the exact edge left the bot standing a hair outside
-// it when the target stood lower or higher (the range check is 3D): the shot was refused as out of
-// range and the move as already done, so the pull looped until it timed out.
 constexpr float PULL_RANGE_MARGIN = 3.0f;
 
 float GetPullReachDistance(Player* bot, Unit* target, PullStrategy const* strategy)
@@ -97,7 +94,7 @@ bool PullRequestAction::Execute(Event event)
 
     if (!strategy->CanDoPullAction(target))
     {
-        std::string const actionName = strategy->GetPullActionName();
+        std::string const actionName = strategy->GetPullActionNameFor(target);
         std::string const text = PlayerbotTextMgr::instance().GetBotTextOrDefault(
             "pull_action_unavailable_error",
             "Can't perform pull action '%action_name'",
@@ -267,9 +264,7 @@ void PullAction::InitPullAction()
 
     spell = spellName;
 
-    bool isShoot = (spellName == "shoot" || spellName == "shoot bow" ||
-                    spellName == "shoot gun" || spellName == "shoot crossbow" ||
-                    spellName == "throw");
+    bool isShoot = (spellName == "shoot" || spellName == "throw");
     range = botAI->GetRange(isShoot ? "shoot" : "spell");
 }
 
